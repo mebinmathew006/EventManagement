@@ -1,0 +1,123 @@
+{%include 'user_header.html'%}
+<!-- ======= Hero Section ======= -->
+<section id="hero" class="d-flex align-items-center justify-content-center">
+  <div class="container" data-aos="fade-up">
+
+    <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="150">
+      <div class="col-xl-6 col-lg-8">
+        <h1>View Cart of Items<span>.</span></h1>
+          <h2>Scroll Down</h2>
+        <!-- <h1>Powerful Digital Solutions With Gp<span>.</span></h1> -->
+        <!-- <h2>We are team of talented digital marketers</h2> -->
+      </div>
+    </div>
+
+    <div class="row gy-4 mt-5 justify-content-center" data-aos="zoom-in" data-aos-delay="250">
+      <!-- <div class="col-xl-2 col-md-4">
+        <div class="icon-box">
+          <i class="ri-store-line"></i>
+          <h3><a href="">Lorem Ipsum</a></h3>
+        </div>
+      </div>
+      <div class="col-xl-2 col-md-4">
+        <div class="icon-box">
+          <i class="ri-bar-chart-box-line"></i>
+          <h3><a href="">Dolor Sitema</a></h3>
+        </div>
+      </div>
+      <div class="col-xl-2 col-md-4">
+        <div class="icon-box">
+          <i class="ri-calendar-todo-line"></i>
+          <h3><a href="">Sedare Perspiciatis</a></h3>
+        </div>
+      </div>
+      <div class="col-xl-2 col-md-4">
+        <div class="icon-box">
+          <i class="ri-paint-brush-line"></i>
+          <h3><a href="">Magni Dolores</a></h3>
+        </div>
+      </div>
+      <div class="col-xl-2 col-md-4">
+        <div class="icon-box">
+          <i class="ri-database-2-line"></i>
+          <h3><a href="">Nemos Enimade</a></h3>
+        </div>
+      </div> -->
+    </div>
+
+  </div>
+</section><!-- End Hero -->
+<form method="post" > 
+{%if data['check']==0%}
+<h1>Payment Details</h1> 
+    <table class="table" style="width: 250px; border: 0ch;">
+                        
+                        
+        <tr>
+            <th>Name</th>
+            <td><input type="text" name="name" required pattern="[A-Za-z ]+$"  class="form-control"></td>
+        </tr>
+        <tr>
+            <th>Card Number</th>
+            <td><input type="text" name="cno" required pattern="[0-9]{16}"  class="form-control"></td>
+        </tr>
+                            
+        <tr>
+            <th>Cvv</th>
+            <td><input type="text" name="cvv"required pattern="[0-9]{3}" class="form-control"></td>
+        </tr>
+        
+        <tr>
+            <th>Exp.Date</th>
+            <td><input type="date" name="edate"required  class="form-control"></td>
+        </tr>
+        <tr>
+            <tr>
+                <th>Amount</th>
+                <th><input type="text" name="amt" value="{{data['total']}}" readonly required  class="form-control"></td></th>
+            </tr>
+            
+            <td colspan="2" align="center"><input type="submit" name="pay" value="Pay" class="btn btn-primary"></td>
+        </tr>
+    </table>
+{%else%}
+
+<table class="table"  align="center" >
+    <tr>
+        <th>Select your Date of Event</th>
+        <td ><input type="date" name="date" class="form-control" required></td>
+        <tr>
+            <th>Enter Your Event Name</th>
+        <td><input type="text" name="name" class="form-control" required></td></tr>
+        <td style="padding-top: 100px;"></td>
+    </tr>
+       <tr><th colspan="4" align="center" style="padding-bottom: 50px; " >Items You Selected</th></tr>
+       <tr>
+           <th>Sl.No</th>
+           <th>Item Name</th>
+           <th>Details</th>
+           <th>Rate</th>
+           
+           
+       </tr>
+        {%for i in data['all']%}
+        <tr>
+           <td>{{loop.index}}</td>
+           <td>{{i['item_name']}}</td>
+           <td>{{i['details']}}</td>
+           <td>{{i['amount']}}</td>
+           {%endfor%}
+        </tr><tr>
+          {%if data['all']%}
+          <td style="padding-top: 25px;">Grand Total={{data['total']}}</td>
+        {%endif%}</tr>
+
+        <tr>
+            <td colspan="4" align="center"style="padding-top: 25px;"><input type="submit" name="sub_event" class="btn btn-success" value="MAKE EVENT"></td>
+        </tr>
+</table>
+
+
+{%endif%}
+</form>
+{%include 'footer.html'%}

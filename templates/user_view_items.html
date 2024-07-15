@@ -1,0 +1,112 @@
+{% include 'user_header.html' %}
+<!-- ======= Hero Section ======= -->
+<section id="hero" class="d-flex align-items-center justify-content-center">
+  <div class="container" data-aos="fade-up">
+
+    <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="150">
+      <div class="col-xl-6 col-lg-8">
+        <h1>View Items<span>.</span></h1>
+          <h2>Scroll Down</h2>
+        <!-- <h1>Powerful Digital Solutions With Gp<span>.</span></h1> -->
+        <!-- <h2>We are team of talented digital marketers</h2> -->
+      </div>
+    </div>
+
+    <div class="row gy-4 mt-5 justify-content-center" data-aos="zoom-in" data-aos-delay="250">
+      <!-- <div class="col-xl-2 col-md-4">
+        <div class="icon-box">
+          <i class="ri-store-line"></i>
+          <h3><a href="">Lorem Ipsum</a></h3>
+        </div>
+      </div>
+      <div class="col-xl-2 col-md-4">
+        <div class="icon-box">
+          <i class="ri-bar-chart-box-line"></i>
+          <h3><a href="">Dolor Sitema</a></h3>
+        </div>
+      </div>
+      <div class="col-xl-2 col-md-4">
+        <div class="icon-box">
+          <i class="ri-calendar-todo-line"></i>
+          <h3><a href="">Sedare Perspiciatis</a></h3>
+        </div>
+      </div>
+      <div class="col-xl-2 col-md-4">
+        <div class="icon-box">
+          <i class="ri-paint-brush-line"></i>
+          <h3><a href="">Magni Dolores</a></h3>
+        </div>
+      </div>
+      <div class="col-xl-2 col-md-4">
+        <div class="icon-box">
+          <i class="ri-database-2-line"></i>
+          <h3><a href="">Nemos Enimade</a></h3>
+        </div>
+      </div> -->
+    </div>
+
+  </div>
+</section><!-- End Hero -->
+<form method="post">
+{%if data['aaa']==0%}
+<table class="table">
+    {%if data['review']%}
+    <tr>
+        <th>SL.No</th>
+        <th>Review</th>
+        <th>Date</th>
+        
+    </tr>
+    {%for i in data['review']%}
+    <tr>
+        <td>{{loop.index}}</td>        
+        <td>{{i['review']}}</td>        
+        <td>{{i['date_time']}}</td>
+    </tr>
+
+</table>
+    {%endfor%}
+    {%if data['add']==0%}
+    <div><h4>Enter Your Review</h4>
+    <dir><input type="text" name="review">
+   <input type="submit" name="sub_review" value="Send" ></dir>
+    {%endif%}
+    {%else%}
+    <div><h3>Sorry No Reviews for this product yet</h3></div>
+    {%endif%}
+    </div>
+
+
+
+
+{%else%}
+<table class="table">
+        <tr>
+            <th>SL.No</th>
+            <th>Item Name</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Details</th>
+            <th>Image</th>
+            <th>Add To <br>Your Event</th>
+            <th>Add Review</th>
+           
+        </tr>
+        {%for i in data['all']%}
+        <tr>
+            <td>{{loop.index}}</td>        
+            <td>{{i['item_name']}}</td>        
+            <td>{{i['category_name']}}</td>
+            <td>{{i['amount']}}</td>
+            <td>{{i['details']}}</td>
+            <td><a href="/{{i['image']}}"><img src="/{{i['image']}}" alt="not found" width="50" height="50"></td></a>
+            <td ><a href="?action=add&item_id={{i['item_id']}}&amot={{i['amount']}}" class="btn btn-success">ADD</a></td>
+            <td ><a href="?action=review&item_id={{i['item_id']}}&amot={{i['amount']}}" class="btn btn-success">REVIEW</a></td>
+            
+        </tr>
+        {%endfor%}
+    </table>
+    {%endif%}
+</form>
+
+{% include 'footer.html' %}
