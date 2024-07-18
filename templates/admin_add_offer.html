@@ -1,0 +1,108 @@
+{%include 'admin_header.html'%}
+<!-- ======= Hero Section ======= -->
+<section id="hero" class="d-flex align-items-center justify-content-center">
+  <div class="container" data-aos="fade-up">
+
+    <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="150">
+      <div class="col-xl-6 col-lg-8">
+        <h1>Add Offer<span>.</span></h1>
+          <h2>Scroll Down</h2>
+        <!-- <h1>Powerful Digital Solutions With Gp<span>.</span></h1> -->
+        <!-- <h2>We are team of talented digital marketers</h2> -->
+      </div>
+    </div>
+
+    <div class="row gy-4 mt-5 justify-content-center" data-aos="zoom-in" data-aos-delay="250">
+      <!-- <div class="col-xl-2 col-md-4">
+        <div class="icon-box">
+          <i class="ri-store-line"></i>
+          <h3><a href="">Lorem Ipsum</a></h3>
+        </div>
+      </div>
+      <div class="col-xl-2 col-md-4">
+        <div class="icon-box">
+          <i class="ri-bar-chart-box-line"></i>
+          <h3><a href="">Dolor Sitema</a></h3>
+        </div>
+      </div>
+      <div class="col-xl-2 col-md-4">
+        <div class="icon-box">
+          <i class="ri-calendar-todo-line"></i>
+          <h3><a href="">Sedare Perspiciatis</a></h3>
+        </div>
+      </div>
+      <div class="col-xl-2 col-md-4">
+        <div class="icon-box">
+          <i class="ri-paint-brush-line"></i>
+          <h3><a href="">Magni Dolores</a></h3>
+        </div>
+      </div>
+      <div class="col-xl-2 col-md-4">
+        <div class="icon-box">
+          <i class="ri-database-2-line"></i>
+          <h3><a href="">Nemos Enimade</a></h3>
+        </div>
+      </div> -->
+    </div>
+
+  </div>
+</section><!-- End Hero -->
+        <h1>Manage Offer</h1>
+        
+    
+  <form method="post">
+    {%if data['up']%}
+    <h2>Update Offer</h2>
+    <table  style="width: 600px;">
+        <tr>
+            <th>Offer</th>
+            <td><input type="text"  name="offer" value="{{data['up'][0]['offer_amount']}}" required class="form-control"></td>
+        </tr>
+        <tr>
+            <th>Discount Amount</th>
+            <td><input type="text"  name="discount" value="{{data['up'][0]['offer_discount_amount']}}" required class="form-control"></td>
+        </tr>
+        <tr>
+            <td align="center" colspan="2"><input type="submit"  name="offer_upd" value="Update" class="btn btn-primary"></td>
+        </tr>
+    </table>
+    {%else%}
+    <h1 >Add Offer</h1>
+    <table style="width: 400px;">
+        
+        <tr>
+            <th>Offer</th>
+            <td><input type="text"  name="offer"  required class="form-control"></td>
+        </tr>
+        <tr>
+            <th>Discount Amount</th>
+            <td><input type="text"  name="discount"  required class="form-control"></td>
+        </tr>
+        
+        <tr>
+            <td align="center" colspan="2"><input type="submit"  name="offer_add" value="Add" class="btn btn-primary"></td>
+        </tr>  
+    </table>
+    {%endif%}
+    
+    <table  style="border-collapse: separate; border-spacing: 10px;"border="5">
+        <tr>
+            <th>SL.No</th>
+            <th>Offer Amount</th>
+            <th>Discount Amount</th>
+            <th>Delete</th>
+            <th>Update</th>
+        </tr>
+        {%for i in data['all']%}
+        <tr>
+            <td>{{loop.index}}</td>        
+            <td>{{i['offer_amount']}}</td>
+            <td>{{i['offer_discount_amount']}}</td>
+            <td ><a href="?action=delete&offer_id={{i['offer_id']}}" class="btn btn-success">Delete</a></td>
+            <td><a href="?action=update&offer_id={{i['offer_id']}}" class="btn btn-success">Update</a></td>
+        </tr>
+        {%endfor%}
+    </table>
+    
+          </form>
+{%include 'footer.html'%}
